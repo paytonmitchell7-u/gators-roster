@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gators Roster Tracker</title>
+<meta name="description" content="Live tracker for Florida Gators football 2027 roster building: transfer portal moves, re-signings, the 2027 class, position needs and a lineup builder.">
+<meta property="og:title" content="Gators roster build 2027">
+<meta property="og:description" content="Portal exits, transfers in, commits and re-signings, updated twice daily, plus a lineup builder.">
+<meta property="og:image" content="thumb.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%230021A5%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2252%22 text-anchor=%22middle%22 fill=%22%23FA4616%22 font-family=%22Arial Black,sans-serif%22%3EUF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a staff war room in December: direct, numbers first, no fluff.
+   IDEA: the recruiting board on the wall of the football building: magnets move between columns as players leave, stay or arrive.
+   PICTURE: the ledger band: position groups as rows of chips, orange = returning, blue = in, struck = out.
+   COLOUR and TYPE: Gator blue #0021A5 ground band, orange #FA4616 accent, white paper; Big Shoulders Display + Barlow.
+   LAYOUT: header band with live tallies, tab row, one working panel per tab, max 1240px. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f7fb,#0b1024);--card:light-dark(#fff,#131a38);--ink:light-dark(#0d1430,#eef1ff);--mute:light-dark(#566086,#9aa5d4);--line:light-dark(#dde2f0,#253058);--blue:#0021A5;--blue2:light-dark(#0021A5,#4d6bff);--org:#FA4616;--grn:light-dark(#0f7a3e,#4ad28a);--red:light-dark(#c0261b,#ff7a6e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header{background:var(--blue);color:#fff;padding:28px 0 0}
+header h1{font-size:clamp(34px,6vw,52px);font-weight:900}
+header h1 span{color:var(--org)}
+.sub{color:#c9d3ff;margin:6px 0 18px;max-width:70ch}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:13px;background:rgba(255,255,255,.12);padding:3px 10px;border-radius:99px;margin-left:8px;vertical-align:middle;font-family:Barlow}
+.dot{width:8px;height:8px;border-radius:50%;background:#9aa5d4}.dot.on{background:#4ad28a;box-shadow:0 0 0 0 #4ad28a;animation:p 2s infinite}
+@keyframes p{70%{box-shadow:0 0 0 8px transparent}}@media(prefers-reduced-motion:reduce){.dot.on{animation:none}}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1px;background:rgba(255,255,255,.18);border-radius:10px 10px 0 0;overflow:hidden}
+.tally div{background:#001a85;padding:12px 14px}
+.tally b{display:block;font:900 clamp(28px,4vw,40px)/1 "Big Shoulders Display",sans-serif}
+.tally small{color:#c9d3ff;font-size:13px}
+.tally .o b{color:var(--org)}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;padding:14px 14px 12px;color:var(--mute);text-decoration:none;font-weight:600;border-bottom:3px solid transparent;min-height:44px}
+nav a[aria-current]{color:var(--ink);border-color:var(--org)}
+main.wrap{padding-top:44px;padding-bottom:60px}
+section[hidden]{display:none}
+h2{font-size:32px;font-weight:900;margin-bottom:6px}
+h3{font-size:22px;font-weight:700}
+.note{color:var(--mute);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;margin-top:16px}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.board{display:grid;gap:10px;margin-top:14px}
+.row{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.row h4{margin:2px 0 0;font:700 20px/1 "Big Shoulders Display",sans-serif}
+.row h4 small{display:block;font:500 12px Barlow;color:var(--mute);margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:13px;padding:3px 8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);white-space:nowrap}
+.chip.ret{border-color:var(--org);background:color-mix(in srgb,var(--org) 14%,transparent)}
+.chip.in{border-color:var(--blue2);background:color-mix(in srgb,var(--blue2) 16%,transparent)}
+.chip.hs{border-style:dashed;border-color:var(--blue2)}
+.chip.out{text-decoration:line-through;color:var(--mute);opacity:.75}
+.chip.st::after{content:"★";color:var(--org);margin-left:3px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.feed{list-style:none;margin:0;padding:0}
+.feed li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;color:#fff;white-space:nowrap}
+.t-out{background:var(--red)}.t-in{background:var(--blue2)}.t-ret{background:var(--org)}.t-oth{background:#6b7280}
+.feed .d{font-size:13px;color:var(--mute);white-space:nowrap}
+.feed a{color:var(--blue2)}
+button,select,input,textarea{font:inherit;font-size:16px;color:var(--ink)}
+button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+button.pri{background:var(--org);border-color:var(--org);color:#fff}
+button.x{min-height:32px;padding:0 10px;font-size:13px}
+select,input,textarea{min-height:44px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);width:100%}
+:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+form.add{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+form.add .full{grid-column:1/-1}
+label{font-size:13px;color:var(--mute);display:grid;gap:4px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.filters>*{flex:1 1 160px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.st-Returning{color:var(--org);font-weight:700}.st-Out{color:var(--red);font-weight:700}.st-Incoming{color:var(--blue2);font-weight:700}.st-Undecided{color:var(--mute)}
+.fieldwrap{overflow-x:auto;margin-top:14px;border-radius:14px}
+.field{position:relative;min-width:680px;border-radius:14px;padding:14px 12px;color:#fff;background:repeating-linear-gradient(180deg,transparent 0 58px,rgba(255,255,255,.13) 58px 60px),linear-gradient(#1d8043,#14602f)}
+.fgrid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:repeat(3,auto) 34px repeat(3,auto);gap:10px 6px;align-items:center}
+.los{grid-column:1/-1;grid-row:4;height:3px;background:var(--org);position:relative}
+.los span{position:absolute;right:0;top:-22px;font-size:12px;font-weight:700;color:#ffd2c2}
+.side{position:absolute;left:12px;font:900 14px "Big Shoulders Display",sans-serif;color:rgba(255,255,255,.55)}
+.mag{display:grid;width:100%;min-height:54px;padding:5px 4px;border-radius:9px;border:2px solid transparent;color:#fff;text-align:center;cursor:pointer;font:600 13px/1.15 Barlow,sans-serif;align-content:center;gap:2px}
+.mag.o{background:var(--blue)}.mag.d{background:#fff;color:#0021A5}
+.mag b{font:900 15px/1 "Big Shoulders Display",sans-serif;color:var(--org)}
+.mag em{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mag.empty em{opacity:.6}
+.mag:hover{border-color:var(--org)}
+.st-row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}.st-row .mag{width:150px;background:var(--blue)}
+.pick{position:fixed;inset:0;z-index:20;background:rgba(5,10,30,.55);display:grid;place-items:center;padding:16px}
+.pick[hidden]{display:none}
+.pick .card{width:min(440px,100%);max-height:80vh;overflow:auto}
+.pick ul{list-style:none;margin:10px 0;padding:0}
+.pick li button{width:100%;display:flex;justify-content:space-between;gap:8px;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;font-weight:500}
+.pick li button[aria-pressed=true]{background:color-mix(in srgb,var(--org) 16%,transparent)}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.need td:first-child{font-weight:700}
+.need tfoot td{font-weight:700;border-top:2px solid var(--ink);border-bottom:0}
+.links a{display:block;padding:8px 0;color:var(--blue2);font-weight:600}
+.scroll{overflow-x:auto}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}.row{grid-template-columns:minmax(0,1fr)}form.add{grid-template-columns:minmax(0,1fr)}.feed li{grid-template-columns:minmax(0,1fr)}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header><div class="wrap">
+<h1>Gators roster build <span>2027</span><span class="live"><i class="dot" id="dot"></i><span id="liveTxt">Connecting…</span></span></h1>
+<p class="sub">Baseline: the 2026 roster and the 2027 signing class. Every portal exit, transfer addition, commit and Florida Victorious re-signing is logged below. Updated twice a day.</p>
+<div class="tally" id="tally"></div>
+</div></header>
+<nav><div class="wrap" id="tabs">
+<a href="#board">Board</a><a href="#moves">Moves feed</a><a href="#roster">Roster</a><a href="#class">2027 class</a><a href="#lineup">Lineup builder</a><a href="#needs">Needs</a>
+</div></nav>
+<main class="wrap">
+
+<section id="v-board">
+<h2>The board</h2>
+<p class="note">Each position group, magnet by magnet. ★ marks a 2026 Week 1 starter.</p>
+<div class="legend"><span class="chip ret">Re-signed for 2027</span><span class="chip">Undecided</span><span class="chip in">Transfer in</span><span class="chip hs">2027 signee</span><span class="chip out">Gone</span></div>
+<div class="board" id="boardRows"></div>
+</section>
+
+<section id="v-moves" hidden>
+<h2>Moves feed</h2>
+<p class="note">Newest first. Sources to watch: On3 Transfer Portal and On3 on X for portal entries and transfer commitments, Hayes Fawcett on X for commits and flips, Florida Victorious on Instagram for re-signings.</p>
+<div class="grid2">
+<div class="card"><div class="filters"><select id="fType"><option value="">All moves</option><option value="out">Departures</option><option value="in">Additions</option><option value="ret">Re-signings</option></select></div><ul class="feed" id="feed"></ul></div>
+<div>
+<div class="card">
+<h3>How moves get here</h3>
+<p class="note">A scan runs every morning and evening, checking news coverage of the sources below for portal entries, transfer commitments, high school commits and Florida Victorious re-signings. Each move links to the article it came from.</p>
+</div>
+<div class="card links" style="margin-top:14px">
+<h3>Sources</h3>
+<a href="https://x.com/TransferPortal">On3 Transfer Portal on X: portal entries and commitments</a>
+<a href="https://x.com/On3">On3 on X: portal and recruiting news</a>
+<a href="https://x.com/hayesfawcett3">Hayes Fawcett on X: commits and flips</a>
+<a href="https://www.instagram.com/fl_victorious/">Florida Victorious on Instagram: re-signings</a>
+<a href="https://www.on3.com/college/florida-gators/football/2027/commits/">On3: 2027 commits</a>
+<a href="https://floridagators.com/sports/football/roster/2026">FloridaGators.com: 2026 roster</a>
+<a href="https://www.on3.com/transfer-portal/wire/football/">On3 transfer portal wire</a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="v-roster" hidden>
+<h2>Roster</h2>
+<p class="note">2026 roster as the baseline, plus everyone added since. Class years follow the 2026 season and vary between outlets.</p>
+<div class="filters"><input id="q" placeholder="Search a name" type="search"><select id="fPos"></select><select id="fStat"><option value="">Any status</option><option>Returning</option><option>Undecided</option><option>Incoming</option><option>Out</option></select></div>
+<div class="card"><table class="stack"><thead><tr><th>#</th><th>Player</th><th>Pos</th><th>2026 class</th><th>Status</th><th>Latest</th></tr></thead><tbody id="rBody"></tbody></table></div>
+</section>
+
+<section id="v-class" hidden>
+<h2>2027 signing class</h2>
+<p class="note">27 commits signed during the early period (ended Dec 2, 2026), a top-10 class on On3, headlined by five-stars Maxwell Hiller and Easton Royal. The names confirmed so far are listed; log any missing signee as an "HS commit" move and it joins this list.</p>
+<div class="card" style="margin-top:14px"><table class="stack"><thead><tr><th>Player</th><th>Pos</th><th>Stars</th><th>Hometown</th><th>Status</th></tr></thead><tbody id="cBody"></tbody></table></div>
+</section>
+
+<section id="v-lineup" hidden>
+<h2>Lineup builder</h2>
+<p class="note">Build your 2027 starting 24. Spots are laid out as the teams line up, defense facing offense. Each spot only offers players at that position who are still on the roster, including transfers in and 2027 signees. Departed players drop out automatically.</p>
+<div class="filters"><button id="autoFill">Fill with returning starters</button><button id="clearL">Clear</button><button id="copyL" class="pri">Copy lineup</button></div>
+<div class="fieldwrap"><div class="field" id="field"></div></div>
+<div class="st-row" id="stRow"></div>
+<p class="note">Tap any spot to choose a player. Picking someone already in the lineup moves them.</p>
+<div class="pick" id="pick" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="pickT"><h3 id="pickT"></h3><p class="note" id="pickN"></p><ul id="pickL"></ul><div class="filters"><button id="pickClear">Clear spot</button><button id="pickX" class="pri">Done</button></div></div></div>
+</section>
+
+<section id="v-needs" hidden>
+<h2>Position needs</h2>
+<p class="note">Bodies on hand for 2027 against a typical 105-man roster split. Gaps are where the staff will hunt in the portal (window opens Jan 4, 2027; Sumrall has said 10 to 12 additions).</p>
+<div class="card scroll" style="margin-top:14px"><table class="need"><thead><tr><th>Group</th><th class="n">2026</th><th class="n">Out</th><th class="n">In</th><th class="n">Now</th><th class="n">Target</th><th>Starters lost</th><th style="width:28%">Fill</th></tr></thead><tbody id="nBody"></tbody><tfoot id="nFoot"></tfoot></table></div>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const G={QB:"Quarterbacks",RB:"Running backs",WR:"Receivers",TE:"Tight ends",OL:"Offensive line",DL:"Defensive line",EDGE:"Edge / JACK",LB:"Linebackers",CB:"Corners / STAR",S:"Safeties",SP:"Specialists"};
+const TARGET={QB:4,RB:7,WR:13,TE:6,OL:18,DL:14,EDGE:8,LB:9,CB:12,S:9,SP:5};
+const R=`12|Aaron Philo|QB|Jr|1
+9|Tramell Jones Jr.|QB|So
+10|Aaron Williams|QB|Fr
+11|Will Griffin|QB|Fr
+16|Aidan Warner|QB|Sr
+|Jadan Baugh|RB|Jr|1
+|Evan Pryor|RB|Sr
+|Duke Clark|RB|
+24|London Montgomery|RB|
+27|Byron Louis|RB|
+33|Brian Case|RB|
+34|Kelvin Jimenez|RB|
+25|Anthony Rubio|RB|
+1|Vernell Brown III|WR|So|1
+2|Eric Singleton Jr.|WR|Sr|1
+3|Bailey Stockton|WR|Sr
+4|TJ Abrams|WR|Jr
+5|Micah Mays Jr.|WR|
+6|Dallas Wilson|WR|So|1
+14|Jaden Edgecombe|WR|Sr
+18|Davian Groce|WR|Fr
+19|Jaylen Lloyd|WR|
+22|Kahleil Jackson|WR|Sr
+81|Mason Jordan|WR|
+82|Ace Ciongoli|WR|
+83|Justin Williams|WR|
+88|Marquez Daniel|WR|
+15|Luke Harpring|TE||1
+|Amir Jackson|TE|
+|Heze Kent|TE|
+85|Evan Chieca|TE|
+17|Lacota Dippre|TE|
+84|Micah Jones|TE|
+89|Tripp Brown Jr.|TE|
+80|Jaylen Jordon|TE|
+|Bryce Lovett|OL|Sr|1
+|Knijeah Harris|OL|Sr|1
+|Harrison Moore|OL|Jr|1
+|TJ Shanahan Jr.|OL|Sr|1
+|Emeka Ugorji|OL|So|1
+|Eagan Boyer|OL|Jr
+|Caden Jones|OL|Sr
+|Jason Zandamela|OL|Jr
+|Tyler Chukuyem|OL|Fr
+|Javarii Luckas|OL|Fr
+|TJ Dice Jr.|OL|So
+|Jahari Medlock|OL|So
+|Corey Brown|OL|Fr
+|G'Nivre Carr|OL|Fr
+|Fletcher Westphal|OL|Jr
+|Roderick Kearney|OL|Sr
+|Daniel Pierre Louis|OL|So
+|Mark Faircloth|OL|Jr
+|Desmond Green|OL|Fr
+|Chancellor Campbell|OL|Fr
+|Brendan Bett|DL|Jr|1
+91|Jeramiah McCloud|DL|So|1
+|Jamari Lyons|DL|Sr
+|Joseph Mbatchou|DL|So
+|DK Kalu|DL|
+|Mason Clinton|DL|
+|Kendall Guervil|DL|Fr
+|JaReylan McCoy|DL|Fr
+|Sebastian Scott|DL|
+|Jalen Wiggins|DL|
+|Stive-Bentley Keumajou-Yondui|DL|
+|Jayden Gross|DL|
+|Emmanuel Oyebadejo|EDGE|Sr|1
+|Jayden Woods|EDGE|So|1
+|Kamran James|EDGE|Sr
+|LJ McCray|EDGE|So
+|Kofi Asare|EDGE|Sr
+|KJ Ford|EDGE|Fr
+|Aaron Chiles|LB||1
+|Myles Graham|LB|Jr|1
+|Jaden Robinson|LB|
+|Malik Morris|LB|Fr
+|Ty Jackson|LB|
+|Myles Johnson|LB|
+|Cormani McClain|CB|Sr|1
+|Ben Hanks III|CB|So|1
+|Kanye Clark|CB|Jr|1
+|Jordy Lowery|CB|Sr
+|Dijon Johnson|CB|Sr
+|Onis Konanbanny|CB|So
+|J'Vari Flowers|CB|So
+|Dylan Purter|CB|Fr
+|CJ Bronaugh|CB|Fr
+|CJ Hester|CB|Fr
+|Bryce Thornton|S|Sr|1
+|Alfonzo Allen Jr.|S|Sr|1
+|DJ Coleman|S|Sr
+|Elijah Owens|S|So
+|Drake Stubbs|S|So
+|Cam Dooley|S|
+|Kaiden Hall|S|Fr
+|Patrick Durkin|SP|K|1
+|Alec Clark|SP|P|1
+|Liam Padron|SP|K/P
+|Nicholas Inglis|SP|K/P
+|Carter Milliron|SP|LS
+|Hunter Solwold|SP|LS`.split("\n").map(l=>{const[n,name,pos,cls,st]=l.split("|");return{n,name,pos,cls:cls||"",st:!!st,src:"2026"}});
+const C=`Maxwell Hiller|OL|5|Coatesville, PA
+Easton Royal|WR|5|New Orleans, LA
+Peyton Miller|OL|4|Anna, TX
+Elijah Hutcheson|OL|4|Virginia
+Davin Davidson|QB|4|Sarasota, FL (Cardinal Mooney)
+Elias Pearl|WR|4|Port Charlotte, FL
+Anthony Jennings|WR|4|Fort Lauderdale, FL (Dillard)
+Tramond Collins|WR|4|Cottondale, FL
+Raheem Floyd|CB|4|
+Amare Nugent|CB|4|Plantation, FL (American Heritage)
+Kamarion Johnson|CB|4|
+Aamaury Fountain|CB||
+Kamauri Whitfield|CB||
+Cahron Wheeler|EDGE|4|
+Zahmar Tookes|DL|4|Rochester, NY
+Andrew Beard|RB|4|
+Terrance Grant|RB||
+Kailib Dillard|S|3|Jenks, OK
+Ja'Bios Smith|LB||
+Ellis McGaskin|LB||
+Tre Geathers|LB|3|Charlotte, NC (Providence Day)
+Moreno Fisher|OL||
+Aaron McWilliams|SP||Sharpsburg, GA`.split("\n").map(l=>{const[name,pos,stars,home]=l.split("|");return{name,pos,stars,home,cls:"2027 HS",src:"2027"}});
+const OUT=["portal_out","nfl","exhausted","decommit"],IN=["portal_in","commit"];
+const LBL={resign:"Re-signed",portal_out:"Portal",nfl:"NFL draft",exhausted:"Eligibility done",portal_in:"Transfer in",commit:"Commit",decommit:"Decommit",other:"Note"};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const key=s=>String(s||"").toLowerCase().replace(/[^a-z]/g,"");
+const $=id=>document.getElementById(id);
+let moves=[],loaded=false;
+const toast=t=>{const e=$("toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),2200)};
+const cls=t=>OUT.includes(t)?"out":IN.includes(t)?"in":t==="resign"?"ret":"oth";
+
+function people(){
+  const map=new Map();
+  for(const p of R)map.set(key(p.name),{...p,status:"Undecided",last:null});
+  for(const p of C)map.set(key(p.name),{...p,status:"Incoming",last:null});
+  const sorted=[...moves].sort((a,b)=>(a.date||"").localeCompare(b.date||"")||(a.ts||0)-(b.ts||0));
+  for(const m of sorted){
+    const k=key(m.name);if(!k)continue;
+    let p=map.get(k);
+    if(!p&&OUT.includes(m.type)&&m.type!=="decommit"){p={n:"",name:m.name,pos:m.pos||"",cls:"",st:false,src:"2026",status:"Undecided"};map.set(k,p)}
+    if(!p){if(!IN.includes(m.type))continue;p={n:"",name:m.name,pos:m.pos||"",cls:m.type==="commit"?"HS commit":"Transfer",src:m.type==="commit"?"2027":"portal",stars:"",home:m.school||""};map.set(k,p)}
+    if(m.pos&&!p.pos)p.pos=m.pos;
+    p.last=m;
+    if(m.type==="resign")p.status="Returning";
+    else if(OUT.includes(m.type))p.status="Out";
+    else if(IN.includes(m.type))p.status="Incoming";
+  }
+  return[...map.values()];
+}
+function chip(p){
+  const c=p.status==="Out"?"out":p.status==="Returning"?"ret":p.src==="portal"?"in":p.src==="2027"?"hs":"";
+  return `<span class="chip ${c}${p.st?" st":""}" title="${esc(p.status)}">${esc(p.name)}</span>`;
+}
+function render(){
+  const P=people();
+  const cur=P.filter(p=>p.status!=="Out");
+  const outN=P.filter(p=>p.status==="Out"&&p.src==="2026").length;
+  const inN=P.filter(p=>p.src==="portal"&&p.status!=="Out").length;
+  const ret=P.filter(p=>p.status==="Returning").length;
+  const hs=P.filter(p=>p.src==="2027"&&p.status!=="Out").length;
+  $("tally").innerHTML=[[cur.length,"On the board now"],[outN,"Departures",1],[ret,"Re-signed"],[inN,"Transfers in"],[hs,"2027 signees"],[P.filter(p=>p.status==="Undecided").length,"Undecided"]].map(([v,l,o])=>`<div class="${o?"o":""}"><b>${v}</b><small>${l}</small></div>`).join("");
+  $("boardRows").innerHTML=Object.keys(G).map(g=>{const ps=P.filter(p=>p.pos===g);const order={Returning:0,Undecided:1,Incoming:2,Out:3};ps.sort((a,b)=>order[a.status]-order[b.status]||(b.st-a.st));
+    return `<div class="row"><h4>${g}<small>${ps.filter(p=>p.status!=="Out").length} on hand</small></h4><div class="chips">${ps.map(chip).join("")||'<span class="note">Nobody yet</span>'}</div></div>`}).join("");
+  // feed
+  const ft=$("fType").value;
+  const fm=[...moves].filter(m=>!ft||cls(m.type)===ft).sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.ts||0)-(a.ts||0));
+  $("feed").innerHTML=fm.length?fm.map(m=>`<li><span class="tag t-${cls(m.type)}">${esc(LBL[m.type]||m.type)}</span><div><b>${esc(m.name)}</b> <span class="note">${esc(m.pos||"")}${m.school?" · "+esc(m.school):""}</span><br><span class="note">${esc(m.detail||"")}${/^https:\/\//.test(m.url||"")?` <a href="${esc(m.url)}">source</a>`:""}${m.by?" · logged by "+esc(m.by):""}</span></div><div style="text-align:right"><div class="d">${esc(fmtD(m.date))}</div></div></li>`).join(""):'<li><span></span><span class="note">'+(loaded?"No moves logged yet.":"Loading moves…")+'</span></li>';
+  // roster
+  const q=key($("q").value),fp=$("fPos").value,fs=$("fStat").value;
+  $("rBody").innerHTML=P.filter(p=>p.src!=="2027"||p.status==="Out"?true:true).filter(p=>(!q||key(p.name).includes(q))&&(!fp||p.pos===fp)&&(!fs||p.status===fs)).sort((a,b)=>Object.keys(G).indexOf(a.pos)-Object.keys(G).indexOf(b.pos)||a.name.localeCompare(b.name)).map(p=>`<tr><td class="n">${esc(p.n||"")}</td><td><b>${esc(p.name)}</b>${p.st?' <span title="2026 starter" style="color:var(--org)">★</span>':""}</td><td>${esc(p.pos)}</td><td>${esc(p.cls)}</td><td class="st-${esc(p.status)}">${esc(p.status)}</td><td class="note">${p.last?esc(LBL[p.last.type]+" · "+fmtD(p.last.date)):""}</td></tr>`).join("");
+  // class
+  $("cBody").innerHTML=P.filter(p=>p.src==="2027").map(p=>`<tr><td><b>${esc(p.name)}</b></td><td>${esc(p.pos)}</td><td>${p.stars?"★".repeat(+p.stars||0):"—"}</td><td>${esc(p.home||"")}</td><td class="st-${p.status==="Out"?"Out":"Incoming"}">${p.status==="Out"?"Decommitted":p.cls==="HS commit"?"Committed":"Signed (early period)"}</td></tr>`).join("");
+  // needs
+  $("nBody").innerHTML=Object.keys(G).map(g=>{const base=R.filter(p=>p.pos===g).length;const ps=P.filter(p=>p.pos===g);const o=ps.filter(p=>p.status==="Out"&&p.src==="2026").length;const i=ps.filter(p=>p.src!=="2026"&&p.status!=="Out").length;const now=ps.filter(p=>p.status!=="Out").length;const lost=ps.filter(p=>p.st&&p.status==="Out").map(p=>p.name);const t=TARGET[g];const pct=Math.min(100,now/t*100);
+    return `<tr><td>${G[g]}</td><td class="n">${base}</td><td class="n" style="color:var(--red)">${o}</td><td class="n" style="color:var(--blue2)">${i}</td><td class="n"><b>${now}</b></td><td class="n">${t}</td><td class="note">${esc(lost.join(", "))||"—"}</td><td><div class="bar"><i style="width:${pct}%;background:${now>=t?"var(--grn)":now>=t-2?"var(--org)":"var(--red)"}"></i></div></td></tr>`}).join("");
+  {const sum=f=>Object.keys(G).reduce((a,g)=>a+f(g,P.filter(p=>p.pos===g)),0);
+   const b=R.length,o=P.filter(p=>p.status==="Out"&&p.src==="2026").length,i=P.filter(p=>p.src!=="2026"&&p.status!=="Out").length,n=P.filter(p=>p.status!=="Out").length,t=sum(g=>TARGET[g]),l=P.filter(p=>p.st&&p.status==="Out").length,pct=Math.min(100,n/t*100);
+   $("nFoot").innerHTML=`<tr><td>Total</td><td class="n">${b}</td><td class="n" style="color:var(--red)">${o}</td><td class="n" style="color:var(--blue2)">${i}</td><td class="n"><b>${n}</b></td><td class="n">${t}</td><td class="note">${l?l+" starter"+(l>1?"s":""):"—"}</td><td><div class="bar"><i style="width:${pct}%;background:${n>=t?"var(--grn)":"var(--org)"}"></i></div></td></tr>`}
+  renderLineup(P);
+}
+function fmtD(d){if(!d)return"";const[y,m,dd]=d.split("-").map(Number);return new Date(y,m-1,dd).toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"})}
+
+// lineup
+// [slot, positions, column, row] — defense on top facing the offense, LOS in row 4
+const SL=[["Offense",[["WR1","WR",1,5],["LT","OL",3,5],["LG","OL",4,5],["C","OL",5,5],["RG","OL",6,5],["RT","OL",7,5],["TE","TE",8,5],["WR2","WR",9,5],["Slot","WR",2,6],["QB","QB",5,7],["RB","RB",6,7]]],
+["Defense",[["FS","S",4,1],["SS","S",6,1],["STAR","CB|S",2,2],["MIKE","LB",4,2],["WILL","LB",6,2],["CB1","CB",1,3],["JACK","EDGE",3,3],["DT","DL",4,3],["NT","DL",5,3],["DE","EDGE|DL",7,3],["CB2","CB",9,3]]],
+["Special teams",[["K","SP:K"],["P","SP:P"]]]];
+const SPEC=Object.fromEntries(SL.flatMap(([,sl])=>sl.map(x=>[x[0],x[1]])));
+const short=n=>{const w=n.split(" ");return w.length>1?w[0][0]+". "+w.slice(1).join(" "):n};
+let L={};try{L=JSON.parse(localStorage.getItem("uf-lineup")||"{}")}catch(e){}
+const saveL=()=>{try{localStorage.setItem("uf-lineup",JSON.stringify(L))}catch(e){}};
+function pool(P,spec){
+  if(spec.startsWith("SP:")){const t=spec.slice(3);return P.filter(p=>p.pos==="SP"&&p.status!=="Out"&&(p.cls.includes(t)||p.src!=="2026"))}
+  const ps=spec.split("|");return P.filter(p=>ps.includes(p.pos)&&p.status!=="Out");
+}
+const mag=(s,u)=>`<button class="mag ${u}${L[s]?"":" empty"}" data-slot="${s}" title="${esc(L[s]||"Choose "+s)}"><b>${s}</b><em>${esc(L[s]?short(L[s]):"Choose")}</em></button>`;
+function renderLineup(P){
+  P=P||people();
+  for(const s in L)if(!SPEC[s]||!pool(P,SPEC[s]).some(p=>p.name===L[s]))delete L[s];
+  const [o,d,st]=SL.map(x=>x[1]);
+  $("field").innerHTML=`<span class="side" style="top:10px">DEFENSE</span><span class="side" style="bottom:10px">OFFENSE</span><div class="fgrid">${d.map(([s,,c,r])=>`<div style="grid-column:${c};grid-row:${r}">${mag(s,"d")}</div>`).join("")}<div class="los"><span>Line of scrimmage</span></div>${o.map(([s,,c,r])=>`<div style="grid-column:${c};grid-row:${r}">${mag(s,"o")}</div>`).join("")}</div>`;
+  $("stRow").innerHTML=st.map(([s])=>mag(s,"o")).join("");
+}
+let cur=null;
+function openPick(s){
+  cur=s;const P=people();const opts=pool(P,SPEC[s]);const where=Object.fromEntries(Object.entries(L).map(([k,v])=>[v,k]));
+  $("pickT").textContent="Choose "+s;
+  $("pickN").textContent=opts.length+" eligible: "+SPEC[s].replace("SP:","").split("|").join(" or ");
+  $("pickL").innerHTML=opts.sort((a,b)=>(b.st-a.st)||a.name.localeCompare(b.name)).map(p=>`<li><button data-name="${esc(p.name)}" aria-pressed="${L[s]===p.name}"><span><b>${esc(p.name)}</b>${p.st?' <span style="color:var(--org)">★</span>':""}<br><span class="note">${esc(p.pos)} · ${esc(p.cls||"")} · ${esc(p.status)}</span></span><span class="note">${where[p.name]&&where[p.name]!==s?"at "+esc(where[p.name]):""}</span></button></li>`).join("")||'<li class="note">No eligible players on the roster.</li>';
+  $("pick").hidden=false;$("pickL").querySelector("button")?.focus();
+}
+const closePick=()=>{$("pick").hidden=true;const b=document.querySelector(`.mag[data-slot="${cur}"]`);b&&b.focus()};
+document.getElementById("v-lineup").addEventListener("click",e=>{const b=e.target.closest(".mag");if(b)openPick(b.dataset.slot)});
+$("pickL").addEventListener("click",e=>{const b=e.target.closest("button[data-name]");if(!b)return;const n=b.dataset.name;for(const k in L)if(L[k]===n)delete L[k];L[cur]=n;saveL();renderLineup();closePick()});
+$("pickClear").onclick=()=>{delete L[cur];saveL();renderLineup();closePick()};
+$("pickX").onclick=closePick;
+$("pick").addEventListener("click",e=>{if(e.target.id==="pick")closePick()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("pick").hidden)closePick()});
+$("clearL").onclick=()=>{L={};saveL();renderLineup()};
+const DEF={WR1:"Dallas Wilson",WR2:"Eric Singleton Jr.",Slot:"Vernell Brown III",STAR:"Kanye Clark",CB1:"Ben Hanks III",CB2:"Cormani McClain"};
+$("autoFill").onclick=()=>{const P=people();L={};const used=new Set();for(const[,slots]of SL)for(const[s,spec]of slots){const pl=pool(P,spec);const c=pl.find(p=>p.name===DEF[s]&&!used.has(p.name))||pl.filter(p=>!used.has(p.name)).sort((a,b)=>(b.st-a.st)||((b.status==="Returning")-(a.status==="Returning")))[0];if(c){L[s]=c.name;used.add(c.name)}}saveL();renderLineup(P);toast("Filled from returning starters first")};
+$("copyL").onclick=async()=>{const t="My 2027 Florida Gators lineup\n"+SL.map(([u,sl])=>u+"\n"+sl.map(([s])=>`${s}: ${L[s]||"—"}`).join("\n")).join("\n\n");try{await navigator.clipboard.writeText(t);toast("Lineup copied")}catch(e){toast("Copy was blocked by the browser")}};
+
+// filters & tabs
+$("fPos").innerHTML='<option value="">All positions</option>'+Object.entries(G).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+["q","fPos","fStat","fType"].forEach(i=>$(i).addEventListener("input",render));
+const views=["board","moves","roster","class","lineup","needs"];
+function route(){const h=location.hash.slice(1);const v=views.includes(h)?h:"board";views.forEach(x=>$("v-"+x).hidden=x!==v);document.querySelectorAll("#tabs a").forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+v))}
+addEventListener("hashchange",route);route();
+render();
+
+// data: moves.json in this repo, refreshed by the twice-daily scan
+const setLive=(on,txt)=>{$("dot").classList.toggle("on",on);$("liveTxt").textContent=txt};
+async function load(){
+  try{
+    const r=await fetch("moves.json?t="+Date.now(),{cache:"no-store"});
+    if(!r.ok)throw new Error(r.status);
+    const j=await r.json();
+    moves=Array.isArray(j.moves)?j.moves:[];loaded=true;
+    const u=j.updated?new Date(j.updated):null;
+    setLive(true,u&&!isNaN(u)?"Updated "+u.toLocaleString(undefined,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):"Live");
+    render();
+  }catch(e){setLive(false,"Could not load moves: showing baseline")}
+}
+load();setInterval(load,5*60*1000);
+}
+</script>
+</body>
+</html>
