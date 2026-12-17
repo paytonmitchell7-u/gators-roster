@@ -297,7 +297,7 @@ const R=`12|Aaron Philo|QB|Jr|1
 |CJ Hester|CB|Fr
 |Bryce Thornton|S|Sr|1
 |Alfonzo Allen Jr.|S|Sr|1
-|DJ Coleman|S|Sr
+|DJ Coleman|S|Sr|1
 |Elijah Owens|S|So
 |Drake Stubbs|S|So
 |Cam Dooley|S|
@@ -398,7 +398,7 @@ const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let BUDGET=ls("uf-budget",45e6),PCT=ls("uf-pct",{...NFL}),NILX=ls("uf-nil",{});
 const pctN=g=>{const t=Object.keys(G).reduce((a,k)=>a+(+PCT[k]||0),0)||1;return(+PCT[g]||0)/t};
 const slot=(g,tier)=>{const b=BUDGET*pctN(g);return tier==="st"?b*.65/STARTERS[g]:b*.35/Math.max(1,TARGET[g]-STARTERS[g])};
-function role(p){if(p.st)return"2026 starter";if(p.src==="2027")return p.stars?p.stars+"-star signee":"Signee";if(p.src==="portal")return"Transfer in";return"Depth"}
+function role(p){if(p.st)return"Starter";if(p.src==="2027")return p.stars?p.stars+"-star signee":"Signee";if(p.src==="portal")return"Transfer in";return"Depth"}
 function nilModel(p){const g=p.pos;if(!G[g])return 0;const S=slot(g,"st"),D=slot(g,"d");let v;
   if(p.st)v=S;else if(p.src==="2027")v=S*(+p.stars===5?.6:+p.stars===4?.3:.12);else if(p.src==="portal")v=S*.6;
   else v=D*(/Sr|Jr|Gr/.test(p.cls)?1:/So/.test(p.cls)?.8:/Fr/.test(p.cls)?.6:.8);
@@ -456,7 +456,7 @@ $("pickX").onclick=closePick;
 $("pick").addEventListener("click",e=>{if(e.target.id==="pick")closePick()});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("pick").hidden)closePick()});
 $("clearL").onclick=()=>{L={};saveL();renderLineup()};
-const DEF={WR1:"Dallas Wilson",WR2:"Eric Singleton Jr.",Slot:"Vernell Brown III",STAR:"Kanye Clark",CB1:"Ben Hanks III",CB2:"Cormani McClain"};
+const DEF={WR1:"Dallas Wilson",WR2:"Eric Singleton Jr.",Slot:"Vernell Brown III",STAR:"Kanye Clark",CB1:"Ben Hanks III",CB2:"Cormani McClain",SS:"DJ Coleman"};
 $("autoFill").onclick=()=>{const P=people();L={};const used=new Set();for(const[,slots]of SL)for(const[s,spec]of slots){const pl=pool(P,spec);const c=pl.find(p=>p.name===DEF[s]&&!used.has(p.name))||pl.filter(p=>!used.has(p.name)).sort((a,b)=>(b.st-a.st)||((b.status==="Returning")-(a.status==="Returning")))[0];if(c){L[s]=c.name;used.add(c.name)}}saveL();renderLineup(P);toast("Filled from returning starters first")};
 $("copyL").onclick=async()=>{const t="My 2027 Florida Gators lineup\n"+SL.map(([u,sl])=>u+"\n"+sl.map(([s])=>`${s}: ${L[s]||"—"}`).join("\n")).join("\n\n");try{await navigator.clipboard.writeText(t);toast("Lineup copied")}catch(e){toast("Copy was blocked by the browser")}};
 
