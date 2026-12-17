@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T15:00:30Z",
+ "updated": "2026-12-17T21:07:12Z",
  "moves": [
   {
    "name": "Dijon Johnson",
@@ -204,6 +204,138 @@
    "by": "Claude (daily scan)",
    "ts": 1797519069963,
    "id": "auto-jackson-resign-20261216"
+  },
+  {
+   "name": "Jamari Lyons",
+   "type": "resign",
+   "pos": "DL",
+   "date": "2026-12-17",
+   "school": "",
+   "detail": "Granted a medical hardship for an extra year of eligibility. From an article shared by the owner",
+   "url": "",
+   "by": "Owner (article)",
+   "ts": 1797541700001,
+   "id": "manual-lyons-resign-20261217"
+  },
+  {
+   "name": "DK Kalu",
+   "type": "resign",
+   "pos": "DL",
+   "date": "2026-12-17",
+   "school": "",
+   "detail": "Senior DL. From an article shared by the owner",
+   "url": "",
+   "by": "Owner (article)",
+   "ts": 1797541700002,
+   "id": "manual-kalu-resign-20261217"
+  },
+  {
+   "name": "Joseph Mbatchou",
+   "type": "resign",
+   "pos": "DL",
+   "date": "2026-12-17",
+   "school": "",
+   "detail": "Sophomore DL. From an article shared by the owner",
+   "url": "",
+   "by": "Owner (article)",
+   "ts": 1797541700003,
+   "id": "manual-mbatchou-resign-20261217"
+  },
+  {
+   "name": "Jalen Wiggins",
+   "type": "resign",
+   "pos": "DL",
+   "date": "2026-12-17",
+   "school": "",
+   "detail": "Sophomore DL. From an article shared by the owner",
+   "url": "",
+   "by": "Owner (article)",
+   "ts": 1797541700004,
+   "id": "manual-wiggins-resign-20261217"
+  },
+  {
+   "name": "Patrick Durkin",
+   "type": "resign",
+   "pos": "SP",
+   "date": "2026-12-17",
+   "school": "",
+   "detail": "Starting junior kicker. From an article shared by the owner",
+   "url": "",
+   "by": "Owner (article)",
+   "ts": 1797541700005,
+   "id": "manual-durkin-resign-20261217"
+  },
+  {
+   "name": "Myles Johnson",
+   "type": "resign",
+   "pos": "LB",
+   "date": "2026-12-17",
+   "school": "",
+   "detail": "Sophomore LB. From an article shared by the owner",
+   "url": "",
+   "by": "Owner (article)",
+   "ts": 1797541700006,
+   "id": "manual-johnson-resign-20261217"
+  },
+  {
+   "name": "Jason Zandamela",
+   "type": "resign",
+   "pos": "OL",
+   "date": "2026-12-17",
+   "school": "",
+   "detail": "Junior OL. From an article shared by the owner",
+   "url": "",
+   "by": "Owner (article)",
+   "ts": 1797541700007,
+   "id": "manual-zandamela-resign-20261217"
+  },
+  {
+   "name": "Jahari Medlock",
+   "type": "resign",
+   "pos": "OL",
+   "date": "2026-12-17",
+   "school": "",
+   "detail": "Sophomore OL. From an article shared by the owner",
+   "url": "",
+   "by": "Owner (article)",
+   "ts": 1797541700008,
+   "id": "manual-medlock-resign-20261217"
+  },
+  {
+   "name": "Daniel Pierre-Louis",
+   "type": "resign",
+   "pos": "OL",
+   "date": "2026-12-17",
+   "school": "",
+   "detail": "Sophomore OL. From an article shared by the owner",
+   "url": "",
+   "by": "Owner (article)",
+   "ts": 1797541700009,
+   "id": "manual-pierrelouis-resign-20261217"
+  },
+  {
+   "name": "Marquez Daniel",
+   "type": "resign",
+   "pos": "WR",
+   "date": "2026-12-17",
+   "school": "",
+   "detail": "Freshman WR. From an article shared by the owner",
+   "url": "",
+   "by": "Owner (article)",
+   "ts": 1797541700010,
+   "id": "manual-daniel-resign-20261217"
+  },
+  {
+   "name": "Dylan Purter",
+   "type": "resign",
+   "pos": "CB",
+   "date": "2026-12-17",
+   "school": "",
+   "detail": "Freshman DB. From an article shared by the owner",
+   "url": "",
+   "by": "Owner (article)",
+   "ts": 1797541700011,
+   "id": "manual-purter-resign-20261217"
   }
  ]
 }
