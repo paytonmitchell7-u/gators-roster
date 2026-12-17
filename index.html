@@ -104,6 +104,12 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 .bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;display:flex}
 .bar i{display:block;height:100%}
 .need td:first-child{font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:6px}
+.kpis div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpis b{display:block;font:900 clamp(26px,3.4vw,34px)/1 "Big Shoulders Display",sans-serif;white-space:nowrap}
+.kpis small{color:var(--mute);font-size:13px}
+.cap input{width:7.5em;min-height:36px;padding:4px 8px;text-align:right;font-size:15px}
+td.n,th.n{white-space:nowrap}
 .need tfoot td{font-weight:700;border-top:2px solid var(--ink);border-bottom:0}
 .links a{display:block;padding:8px 0;color:var(--blue2);font-weight:600}
 .scroll{overflow-x:auto}
@@ -118,7 +124,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 <div class="tally" id="tally"></div>
 </div></header>
 <nav><div class="wrap" id="tabs">
-<a href="#board">Board</a><a href="#moves">Moves feed</a><a href="#roster">Roster</a><a href="#class">2027 class</a><a href="#lineup">Lineup builder</a><a href="#needs">Needs</a>
+<a href="#board">Board</a><a href="#moves">Moves feed</a><a href="#roster">Roster</a><a href="#class">2027 class</a><a href="#lineup">Lineup builder</a><a href="#needs">Needs</a><a href="#cap">Cap sheet</a>
 </div></nav>
 <main class="wrap">
 
@@ -157,13 +163,13 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 <h2>Roster</h2>
 <p class="note">2026 roster as the baseline, plus everyone added since. Class years follow the 2026 season and vary between outlets.</p>
 <div class="filters"><input id="q" placeholder="Search a name" type="search"><select id="fPos"></select><select id="fStat"><option value="">Any status</option><option>Returning</option><option>Undecided</option><option>Incoming</option><option>Out</option></select></div>
-<div class="card"><table class="stack"><thead><tr><th>#</th><th>Player</th><th>Pos</th><th>2026 class</th><th>Status</th><th>Latest</th></tr></thead><tbody id="rBody"></tbody></table></div>
+<div class="card"><table class="stack"><thead><tr><th>#</th><th>Player</th><th>Pos</th><th>2026 class</th><th>Status</th><th class="n">Est. NIL</th><th>Latest</th></tr></thead><tbody id="rBody"></tbody></table></div>
 </section>
 
 <section id="v-class" hidden>
 <h2>2027 signing class</h2>
 <p class="note">27 commits signed during the early period (ended Dec 2, 2026), a top-10 class on On3, headlined by five-stars Maxwell Hiller and Easton Royal. The names confirmed so far are listed; log any missing signee as an "HS commit" move and it joins this list.</p>
-<div class="card" style="margin-top:14px"><table class="stack"><thead><tr><th>Player</th><th>Pos</th><th>Stars</th><th>Hometown</th><th>Status</th></tr></thead><tbody id="cBody"></tbody></table></div>
+<div class="card" style="margin-top:14px"><table class="stack"><thead><tr><th>Player</th><th>Pos</th><th>Stars</th><th>Hometown</th><th>Status</th><th class="n">Est. NIL</th></tr></thead><tbody id="cBody"></tbody></table></div>
 </section>
 
 <section id="v-lineup" hidden>
@@ -180,6 +186,18 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 <h2>Position needs</h2>
 <p class="note">Bodies on hand for 2027 against a typical 105-man roster split. Gaps are where the staff will hunt in the portal (window opens Jan 4, 2027; Sumrall has said 10 to 12 additions).</p>
 <div class="card scroll" style="margin-top:14px"><table class="need"><thead><tr><th>Group</th><th class="n">2026</th><th class="n">Out</th><th class="n">In</th><th class="n">Now</th><th class="n">Target</th><th>Starters lost</th><th style="width:28%">Fill</th></tr></thead><tbody id="nBody"></tbody><tfoot id="nFoot"></tfoot></table></div>
+</section>
+<section id="v-cap" hidden>
+<h2>Cap sheet</h2>
+<p class="note">What the 2027 roster costs so far. Re-signed players and 2027 signees are locked in; everything left over is what the staff has for undecided players and the portal. Position budgets follow how NFL teams split their salary cap.</p>
+<div class="filters" style="align-items:end"><label style="flex:0 1 260px">Total 2027 budget ($)<input id="budget" type="number" min="0" step="500000" inputmode="numeric"></label><button id="capReset">Reset to $45M and NFL split</button></div>
+<div class="kpis" id="capK"></div>
+<div class="card scroll" style="margin-top:14px"><h3>By position</h3><table class="need cap"><thead><tr><th>Group</th><th class="n">NFL share</th><th class="n">Budget</th><th class="n">Re-signed</th><th class="n">Signees</th><th class="n">Committed</th><th class="n">Left</th><th style="width:22%">Used</th></tr></thead><tbody id="capBody"></tbody><tfoot id="capFoot"></tfoot></table>
+<p class="note">Edit a share to try a different split; shares are rescaled to 100%. Your edits stay in this browser.</p></div>
+<div class="card scroll" style="margin-top:14px"><h3>Re-signed players</h3><table class="cap"><thead><tr><th>Player</th><th>Pos</th><th>Role</th><th class="n">Est. NIL</th><th class="n">Of budget</th></tr></thead><tbody id="capRes"></tbody></table>
+<p class="note">Type over any estimate to use your own number; clear it to go back to the model.</p></div>
+<details class="card" style="margin-top:14px"><summary><b>How estimates are made</b></summary>
+<p class="note">These are model estimates, not reported deals. Each position group gets its NFL-style share of the budget. 65% of that goes to the expected starters (QB 1, RB 1, WR 3, TE 1, OL 5, DL 2, EDGE 2, LB 2, CB 3 including STAR, S 2, K and P), and 35% is spread over the rest of a full-size room. A 2026 starter is valued at a starter slot; other returning players at a depth slot (seniors and juniors full, sophomores 80%, freshmen 60%). 2027 signees are valued at 60% of a starter slot for a 5-star, 30% for a 4-star and 12% otherwise; transfers in at 60%. NFL shares are rounded from average league cap spending by position (Spotrac and OverTheCap).</p></details>
 </section>
 </main>
 <div class="toast" id="toast"></div>
@@ -360,9 +378,9 @@ function render(){
   $("feed").innerHTML=fm.length?fm.map(m=>`<li><span class="tag t-${cls(m.type)}">${esc(LBL[m.type]||m.type)}</span><div><b>${esc(m.name)}</b> <span class="note">${esc(m.pos||"")}${m.school?" · "+esc(m.school):""}</span><br><span class="note">${esc(m.detail||"")}${/^https:\/\//.test(m.url||"")?` <a href="${esc(m.url)}">source</a>`:""}${m.by?" · logged by "+esc(m.by):""}</span></div><div style="text-align:right"><div class="d">${esc(fmtD(m.date))}</div></div></li>`).join(""):'<li><span></span><span class="note">'+(loaded?"No moves logged yet.":"Loading moves…")+'</span></li>';
   // roster
   const q=key($("q").value),fp=$("fPos").value,fs=$("fStat").value;
-  $("rBody").innerHTML=P.filter(p=>p.src!=="2027"||p.status==="Out"?true:true).filter(p=>(!q||key(p.name).includes(q))&&(!fp||p.pos===fp)&&(!fs||p.status===fs)).sort((a,b)=>Object.keys(G).indexOf(a.pos)-Object.keys(G).indexOf(b.pos)||a.name.localeCompare(b.name)).map(p=>`<tr><td class="n">${esc(p.n||"")}</td><td><b>${esc(p.name)}</b>${p.st?' <span title="2026 starter" style="color:var(--org)">★</span>':""}</td><td>${esc(p.pos)}</td><td>${esc(p.cls)}</td><td class="st-${esc(p.status)}">${esc(p.status)}</td><td class="note">${p.last?esc(LBL[p.last.type]+" · "+fmtD(p.last.date)):""}</td></tr>`).join("");
+  $("rBody").innerHTML=P.filter(p=>p.src!=="2027"||p.status==="Out"?true:true).filter(p=>(!q||key(p.name).includes(q))&&(!fp||p.pos===fp)&&(!fs||p.status===fs)).sort((a,b)=>Object.keys(G).indexOf(a.pos)-Object.keys(G).indexOf(b.pos)||a.name.localeCompare(b.name)).map(p=>`<tr><td class="n">${esc(p.n||"")}</td><td><b>${esc(p.name)}</b>${p.st?' <span title="2026 starter" style="color:var(--org)">★</span>':""}</td><td>${esc(p.pos)}</td><td>${esc(p.cls)}</td><td class="st-${esc(p.status)}">${esc(p.status)}</td><td class="n">${p.status==="Out"?"—":$m(nil(p))}</td><td class="note">${p.last?esc(LBL[p.last.type]+" · "+fmtD(p.last.date)):""}</td></tr>`).join("");
   // class
-  $("cBody").innerHTML=P.filter(p=>p.src==="2027").map(p=>`<tr><td><b>${esc(p.name)}</b></td><td>${esc(p.pos)}</td><td>${p.stars?"★".repeat(+p.stars||0):"—"}</td><td>${esc(p.home||"")}</td><td class="st-${p.status==="Out"?"Out":"Incoming"}">${p.status==="Out"?"Decommitted":p.cls==="HS commit"?"Committed":"Signed (early period)"}</td></tr>`).join("");
+  $("cBody").innerHTML=P.filter(p=>p.src==="2027").map(p=>`<tr><td><b>${esc(p.name)}</b></td><td>${esc(p.pos)}</td><td>${p.stars?"★".repeat(+p.stars||0):"—"}</td><td>${esc(p.home||"")}</td><td class="st-${p.status==="Out"?"Out":"Incoming"}">${p.status==="Out"?"Decommitted":p.cls==="HS commit"?"Committed":"Signed (early period)"}</td><td class="n">${p.status==="Out"?"—":$m(nil(p))}</td></tr>`).join("");
   // needs
   $("nBody").innerHTML=Object.keys(G).map(g=>{const base=R.filter(p=>p.pos===g).length;const ps=P.filter(p=>p.pos===g);const o=ps.filter(p=>p.status==="Out"&&p.src==="2026").length;const i=ps.filter(p=>p.src!=="2026"&&p.status!=="Out").length;const now=ps.filter(p=>p.status!=="Out").length;const lost=ps.filter(p=>p.st&&p.status==="Out").map(p=>p.name);const t=TARGET[g];const pct=Math.min(100,now/t*100);
     return `<tr><td>${G[g]}</td><td class="n">${base}</td><td class="n" style="color:var(--red)">${o}</td><td class="n" style="color:var(--blue2)">${i}</td><td class="n"><b>${now}</b></td><td class="n">${t}</td><td class="note">${esc(lost.join(", "))||"—"}</td><td><div class="bar"><i style="width:${pct}%;background:${now>=t?"var(--grn)":now>=t-2?"var(--org)":"var(--red)"}"></i></div></td></tr>`}).join("");
@@ -370,6 +388,34 @@ function render(){
    const b=R.length,o=P.filter(p=>p.status==="Out"&&p.src==="2026").length,i=P.filter(p=>p.src!=="2026"&&p.status!=="Out").length,n=P.filter(p=>p.status!=="Out").length,t=sum(g=>TARGET[g]),l=P.filter(p=>p.st&&p.status==="Out").length,pct=Math.min(100,n/t*100);
    $("nFoot").innerHTML=`<tr><td>Total</td><td class="n">${b}</td><td class="n" style="color:var(--red)">${o}</td><td class="n" style="color:var(--blue2)">${i}</td><td class="n"><b>${n}</b></td><td class="n">${t}</td><td class="note">${l?l+" starter"+(l>1?"s":""):"—"}</td><td><div class="bar"><i style="width:${pct}%;background:${n>=t?"var(--grn)":"var(--org)"}"></i></div></td></tr>`}
   renderLineup(P);
+  renderCap(P);
+}
+// NIL model
+const NFL={QB:12,RB:4,WR:12,TE:5,OL:18,DL:11,EDGE:12,LB:6,CB:11,S:7,SP:2};
+const STARTERS={QB:1,RB:1,WR:3,TE:1,OL:5,DL:2,EDGE:2,LB:2,CB:3,S:2,SP:2};
+const ls=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let BUDGET=ls("uf-budget",45e6),PCT=ls("uf-pct",{...NFL}),NILX=ls("uf-nil",{});
+const pctN=g=>{const t=Object.keys(G).reduce((a,k)=>a+(+PCT[k]||0),0)||1;return(+PCT[g]||0)/t};
+const slot=(g,tier)=>{const b=BUDGET*pctN(g);return tier==="st"?b*.65/STARTERS[g]:b*.35/Math.max(1,TARGET[g]-STARTERS[g])};
+function role(p){if(p.st)return"2026 starter";if(p.src==="2027")return p.stars?p.stars+"-star signee":"Signee";if(p.src==="portal")return"Transfer in";return"Depth"}
+function nilModel(p){const g=p.pos;if(!G[g])return 0;const S=slot(g,"st"),D=slot(g,"d");let v;
+  if(p.st)v=S;else if(p.src==="2027")v=S*(+p.stars===5?.6:+p.stars===4?.3:.12);else if(p.src==="portal")v=S*.6;
+  else v=D*(/Sr|Jr|Gr/.test(p.cls)?1:/So/.test(p.cls)?.8:/Fr/.test(p.cls)?.6:.8);
+  return Math.round(v/5000)*5000}
+const nil=p=>NILX[p.name]!=null&&NILX[p.name]!==""?+NILX[p.name]:nilModel(p);
+const $m=v=>v<1e3?"$"+Math.round(v):v>=1e6?"$"+(v/1e6).toFixed(v>=1e7?1:2).replace(/\.?0+$/,"")+"M":"$"+Math.round(v/1e3)+"K";
+function renderCap(P){
+  $("budget").value=BUDGET;
+  const res=P.filter(p=>p.status==="Returning"),sig=P.filter(p=>p.src==="2027"&&p.status!=="Out");
+  const tot=a=>a.reduce((x,p)=>x+nil(p),0);
+  const R1=tot(res),S1=tot(sig),C=R1+S1,L=BUDGET-C;
+  $("capK").innerHTML=[[$m(BUDGET),"Total budget"],[$m(R1),res.length+" re-signed players"],[$m(S1),sig.length+" 2027 signees"],[$m(C),Math.round(C/BUDGET*100)+"% committed"],[$m(Math.abs(L)),L>=0?"Left for undecided + portal":"Over budget"]].map(([v,l])=>`<div><b${l==="Over budget"?' style="color:var(--red)"':""}>${v}</b><small>${l}</small></div>`).join("");
+  let T={b:0,r:0,s:0};
+  $("capBody").innerHTML=Object.keys(G).map(g=>{const b=BUDGET*pctN(g),r=tot(res.filter(p=>p.pos===g)),sg=tot(sig.filter(p=>p.pos===g)),c=r+sg,l=b-c,u=Math.min(100,c/b*100||0);T.b+=b;T.r+=r;T.s+=sg;
+    return `<tr><td>${G[g]}</td><td class="n"><input data-pct="${g}" type="number" min="0" step="0.5" value="${+PCT[g]||0}" aria-label="${G[g]} share">%</td><td class="n">${$m(b)}</td><td class="n">${$m(r)}</td><td class="n">${$m(sg)}</td><td class="n"><b>${$m(c)}</b></td><td class="n" style="color:${l<0?"var(--red)":"inherit"}">${l<0?"−":""}${$m(Math.abs(l))}</td><td><div class="bar"><i style="width:${u}%;background:${u>=100?"var(--red)":u>70?"var(--org)":"var(--grn)"}"></i></div></td></tr>`}).join("");
+  $("capFoot").innerHTML=`<tr><td>Total</td><td class="n">100%</td><td class="n">${$m(T.b)}</td><td class="n">${$m(T.r)}</td><td class="n">${$m(T.s)}</td><td class="n">${$m(T.r+T.s)}</td><td class="n">${L<0?"−":""}${$m(Math.abs(L))}</td><td></td></tr>`;
+  $("capRes").innerHTML=res.length?res.sort((a,b)=>nil(b)-nil(a)).map(p=>`<tr><td><b>${esc(p.name)}</b></td><td>${esc(p.pos)}</td><td class="note">${esc(role(p))}</td><td class="n"><input data-nil="${esc(p.name)}" type="number" min="0" step="5000" value="${NILX[p.name]??""}" placeholder="${nilModel(p)}" aria-label="NIL for ${esc(p.name)}"></td><td class="n">${(nil(p)/BUDGET*100).toFixed(1)}%</td></tr>`).join(""):'<tr><td colspan="5" class="note">No re-signings logged yet.</td></tr>';
 }
 function fmtD(d){if(!d)return"";const[y,m,dd]=d.split("-").map(Number);return new Date(y,m-1,dd).toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"})}
 
@@ -417,7 +463,10 @@ $("copyL").onclick=async()=>{const t="My 2027 Florida Gators lineup\n"+SL.map(([
 // filters & tabs
 $("fPos").innerHTML='<option value="">All positions</option>'+Object.entries(G).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
 ["q","fPos","fStat","fType"].forEach(i=>$(i).addEventListener("input",render));
-const views=["board","moves","roster","class","lineup","needs"];
+const views=["board","moves","roster","class","lineup","needs","cap"];
+$("budget").addEventListener("change",e=>{const v=Math.max(0,+e.target.value||0);BUDGET=v||45e6;lsSet("uf-budget",BUDGET);render()});
+$("v-cap").addEventListener("change",e=>{const t=e.target;if(t.dataset.pct){PCT[t.dataset.pct]=Math.max(0,+t.value||0);lsSet("uf-pct",PCT);render()}else if(t.dataset.nil!=null){const n=t.dataset.nil;if(t.value==="")delete NILX[n];else NILX[n]=Math.max(0,+t.value);lsSet("uf-nil",NILX);render()}});
+$("capReset").onclick=()=>{BUDGET=45e6;PCT={...NFL};lsSet("uf-budget",BUDGET);lsSet("uf-pct",PCT);render();toast("Reset to $45M and the NFL split")};
 function route(){const h=location.hash.slice(1);const v=views.includes(h)?h:"board";views.forEach(x=>$("v-"+x).hidden=x!==v);document.querySelectorAll("#tabs a").forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+v))}
 addEventListener("hashchange",route);route();
 render();
