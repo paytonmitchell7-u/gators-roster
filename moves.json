@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T21:08:25Z",
+ "updated": "2026-12-18T01:22:31Z",
  "moves": [
   {
    "name": "Dijon Johnson",
@@ -336,6 +336,30 @@
    "by": "Owner (On3)",
    "ts": 1797541700011,
    "id": "manual-purter-resign-20261217"
+  },
+  {
+   "name": "Brendan Bett",
+   "type": "resign",
+   "pos": "DL",
+   "date": "2026-12-17",
+   "school": "",
+   "detail": "Senior DT (Baylor transfer); returning for 5th and final season; started all 12 games in 2026, 37 tackles, 7.5 TFL, 1.5 sacks; announced on social media (On3, SI)",
+   "url": "https://www.on3.com/teams/florida-gators/news/dl-brendan-bett-re-signs-with-florida-gators-for-2027-season/",
+   "by": "Claude (daily scan)",
+   "ts": 1797550793769,
+   "id": "auto-bett-resign-20261217"
+  },
+  {
+   "name": "Heze Kent",
+   "type": "resign",
+   "pos": "TE",
+   "date": "2026-12-18",
+   "school": "",
+   "detail": "Freshman TE, former 4-star; 12 games, 1 start (vs. FSU) in 2026. Announced on X; confirmed by On3",
+   "url": "https://x.com/hezekent/status/2133712666963144769",
+   "by": "Owner (X post)",
+   "ts": 1797600000000,
+   "id": "manual-kent-resign-20261218"
   }
  ]
 }
