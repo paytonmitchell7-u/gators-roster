@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T01:47:12Z",
+ "updated": "2026-12-18T01:47:30Z",
  "moves": [
   {
    "name": "Dijon Johnson",
@@ -336,6 +336,18 @@
    "by": "Owner (On3)",
    "ts": 1797541700011,
    "id": "manual-purter-resign-20261217"
+  },
+  {
+   "name": "London Montgomery",
+   "type": "resign",
+   "pos": "RB",
+   "date": "2026-12-17",
+   "school": "",
+   "detail": "RB (On3)",
+   "url": "https://www.on3.com/teams/florida-gators/news/florida-gators-re-sign-12-players-in-addition-to-fv-announcements/",
+   "by": "Owner (On3)",
+   "ts": 1797541700012,
+   "id": "manual-montgomery-resign-20261217"
   },
   {
    "name": "Brendan Bett",
