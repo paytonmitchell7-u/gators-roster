@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T01:55:17Z",
+ "updated": "2026-12-20T11:40:00Z",
  "moves": [
   {
    "name": "Dijon Johnson",
@@ -372,6 +372,54 @@
    "by": "Owner (X post)",
    "ts": 1797600000000,
    "id": "manual-kent-resign-20261218"
+  },
+  {
+   "name": "Vernell Brown III",
+   "type": "resign",
+   "pos": "WR",
+   "date": "2026-12-19",
+   "school": "",
+   "detail": "Junior WR, former 5-star; 17 catches, 271 yds, 2 TD in 4 games in 2026 before season-ending knee (PCL) surgery; announced re-signing for 2027 on social media (Gators Wire/Yahoo, ESPN, SI)",
+   "url": "https://sports.yahoo.com/college-football/articles/florida-football-wr-vernell-brown-185836845.html",
+   "by": "Claude (daily scan)",
+   "ts": 1797723600000,
+   "id": "auto-brown-resign-20261219"
+  },
+  {
+   "name": "Justin Williams",
+   "type": "resign",
+   "pos": "WR",
+   "date": "2026-12-19",
+   "school": "",
+   "detail": "Freshman WR, former 4-star (2026 class, Buchholz HS); 4 catches, 30 yds in 7 games in 2026; announced re-signing on social media (On3, Gators Wire/Yahoo)",
+   "url": "https://www.on3.com/teams/florida-gators/news/freshman-wr-justin-williams-re-signs-with-florida-gators/",
+   "by": "Claude (daily scan)",
+   "ts": 1797723600001,
+   "id": "auto-williams-resign-20261219"
+  },
+  {
+   "name": "Fletcher Westphal",
+   "type": "portal_out",
+   "pos": "OL",
+   "date": "2026-12-19",
+   "school": "",
+   "detail": "Junior OT, former 4-star (2024 class); no game action in 2025 or 2026 due to injuries; plans to enter portal when it opens in January. Reported by 247Sports and On3",
+   "url": "https://247sports.com/college/florida/article/florida-football-offensive-lineman-fletcher-westphal-transfer-portal-gators-294603237/",
+   "by": "Claude (daily scan)",
+   "ts": 1797723600002,
+   "id": "auto-westphal-portal_out-20261219"
+  },
+  {
+   "name": "TJ Dice Jr.",
+   "type": "resign",
+   "pos": "OL",
+   "date": "2026-12-19",
+   "school": "",
+   "detail": "Sophomore OT, former 4-star (2025 class); 11 games, 173 snaps (LT/RT) in 2026; re-signed for 2027 (On3, 247Sports; listed in floridagators.com Dec 19 re-signings roundup)",
+   "url": "https://www.on3.com/teams/florida-gators/news/bowl-game-offers-opportunity-for-tj-dice-jr-who-re-signs-with-uf/",
+   "by": "Claude (daily scan)",
+   "ts": 1797766763369,
+   "id": "auto-dice-resign-20261219"
   }
  ]
 }
