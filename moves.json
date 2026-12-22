@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T17:17:39Z",
+ "updated": "2026-12-22T23:39:12Z",
  "moves": [
   {
    "name": "Dijon Johnson",
@@ -432,6 +432,18 @@
    "by": "Claude (daily scan)",
    "ts": 1797960000000,
    "id": "auto-clark-resign-20261222"
+  },
+  {
+   "name": "Lacota Dippre",
+   "type": "resign",
+   "pos": "TE",
+   "date": "2026-12-22",
+   "school": "",
+   "detail": "Senior TE (James Madison transfer); 1 year of eligibility left; 7 catches, 55 yds, 2 TD in 10 games (9 starts) in 2026; announced return for 2027 on social media (On3, SI)",
+   "url": "https://www.on3.com/teams/florida-gators/news/florida-secures-another-starter-for-2027-as-lacota-dippre-re-signs/",
+   "by": "Claude (daily scan)",
+   "ts": 1797982800000,
+   "id": "auto-dippre-resign-20261222"
   }
  ]
 }
