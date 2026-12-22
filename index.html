@@ -480,7 +480,7 @@ async function load(){
     const j=await r.json();
     moves=Array.isArray(j.moves)?j.moves:[];loaded=true;
     const u=j.updated?new Date(j.updated):null;
-    setLive(true,u&&!isNaN(u)?"Updated "+u.toLocaleString(undefined,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):"Live");
+    setLive(true,u&&!isNaN(u)?"Checked "+u.toLocaleString(undefined,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):"Live");
     render();
   }catch(e){setLive(false,"Could not load moves: showing baseline")}
 }
