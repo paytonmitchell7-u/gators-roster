@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T17:12:13Z",
+ "updated": "2026-12-22T17:17:39Z",
  "moves": [
   {
    "name": "Dijon Johnson",
@@ -420,6 +420,18 @@
    "by": "Claude (daily scan)",
    "ts": 1797766763369,
    "id": "auto-dice-resign-20261219"
+  },
+  {
+   "name": "Duke Clark",
+   "type": "resign",
+   "pos": "RB",
+   "date": "2026-12-22",
+   "school": "",
+   "detail": "Sophomore RB; 61 rushes, 374 yds, 3 TD plus 13 catches, 106 yds, 1 TD in 10 games in 2026; announced return for 2027. Reported by Tyler Harden (Swamp247), confirmed by OnlyGators",
+   "url": "https://www.onlygators.com/12/22/2026/florida-gators-retain-duke-clark-for-2027-as-running-back-aims-to-build-on-strong-season/",
+   "by": "Claude (daily scan)",
+   "ts": 1797960000000,
+   "id": "auto-clark-resign-20261222"
   }
  ]
 }
