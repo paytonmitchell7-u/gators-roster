@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T11:39:29Z",
+ "updated": "2026-12-29T23:39:48Z",
  "moves": [
   {
    "name": "Dijon Johnson",
@@ -444,6 +444,18 @@
    "by": "Claude (daily scan)",
    "ts": 1797982800000,
    "id": "auto-dippre-resign-20261222"
+  },
+  {
+   "name": "LJ McCray",
+   "type": "portal_out",
+   "pos": "DL",
+   "date": "2026-12-29",
+   "school": "",
+   "detail": "Junior DL, former 5-star (Mainland HS); 14 tackles, 4.5 TFL, 2.5 sacks in 2026; 2 years of eligibility left. Reported by Hayes Fawcett (On3) and Chris Hummer (247Sports)",
+   "url": "https://sports.yahoo.com/college-football/articles/florida-defensive-lineman-lj-mccray-181730869.html",
+   "by": "Claude (daily scan)",
+   "ts": 1798587570386,
+   "id": "auto-mccray-portal_out-20261229"
   }
  ]
 }
