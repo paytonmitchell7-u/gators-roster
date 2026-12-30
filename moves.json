@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T11:39:09Z",
+ "updated": "2026-12-30T23:39:56Z",
  "moves": [
   {
    "name": "Dijon Johnson",
@@ -456,6 +456,30 @@
    "by": "Claude (daily scan)",
    "ts": 1798587570386,
    "id": "auto-mccray-portal_out-20261229"
+  },
+  {
+   "name": "Desmond Green",
+   "type": "resign",
+   "pos": "OL",
+   "date": "2026-12-29",
+   "school": "",
+   "detail": "Freshman interior OL, former 3-star (2026 class, Timberland HS, S.C.); 5 games on special teams in 2026; announced return for 2027 on Instagram (On3)",
+   "url": "https://www.on3.com/teams/florida-gators/news/two-florida-gators-freshmen-ols-announce-return-for-2027/",
+   "by": "Claude (daily scan)",
+   "ts": 1798674300000,
+   "id": "auto-green-resign-20261229"
+  },
+  {
+   "name": "Tyler Chukuyem",
+   "type": "resign",
+   "pos": "OL",
+   "date": "2026-12-29",
+   "school": "",
+   "detail": "Freshman OT, former 4-star (2026 class, South Paulding HS, Ga.); no game action in 2026; announced return for 2027 on Instagram (On3)",
+   "url": "https://www.on3.com/teams/florida-gators/news/two-florida-gators-freshmen-ols-announce-return-for-2027/",
+   "by": "Claude (daily scan)",
+   "ts": 1798674300001,
+   "id": "auto-chukuyem-resign-20261229"
   }
  ]
 }
