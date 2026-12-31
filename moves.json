@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T11:39:19Z",
+ "updated": "2026-12-31T23:39:40Z",
  "moves": [
   {
    "name": "Dijon Johnson",
@@ -480,6 +480,18 @@
    "by": "Claude (daily scan)",
    "ts": 1798674300001,
    "id": "auto-chukuyem-resign-20261229"
+  },
+  {
+   "name": "Eagan Boyer",
+   "type": "portal_out",
+   "pos": "OL",
+   "date": "2026-12-31",
+   "school": "",
+   "detail": "Junior OT (Penn State transfer); 1 game, 10 snaps at LT in 2026; plans to enter portal when it opens Jan. 4. Confirmed by his representative to Allen Trieu (247Sports); also reported by On3",
+   "url": "https://www.on3.com/teams/florida-gators/news/florida-gators-offensive-tackle-eagan-boyer-plans-to-enter-transfer-portal/",
+   "by": "Claude (daily scan)",
+   "ts": 1798760700000,
+   "id": "auto-boyer-portal_out-20261231"
   }
  ]
 }
