@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T11:39:35Z",
+ "updated": "2027-01-01T23:40:06Z",
  "moves": [
   {
    "name": "Dijon Johnson",
@@ -492,6 +492,54 @@
    "by": "Claude (daily scan)",
    "ts": 1798760700000,
    "id": "auto-boyer-portal_out-20261231"
+  },
+  {
+   "name": "Cormani McClain",
+   "type": "portal_out",
+   "pos": "CB",
+   "date": "2027-01-01",
+   "school": "",
+   "detail": "Former 5-star (Colorado transfer); started all 12 regular-season games in 2026, career-high 32 tackles, 1 INT; 1 year of eligibility left; plans to enter portal when it opens Jan. 4. Reported by Pete Nakos and Hayes Fawcett (On3)",
+   "url": "https://www.on3.com/teams/florida-gators/news/florida-gators-cornerback-cormani-mcclain-entering-transfer-portal/",
+   "by": "Claude (daily scan)",
+   "ts": 1798846780652,
+   "id": "auto-mcclain-portal_out-20270101"
+  },
+  {
+   "name": "Tramell Jones Jr.",
+   "type": "portal_out",
+   "pos": "QB",
+   "date": "2027-01-01",
+   "school": "",
+   "detail": "Sophomore, former 4-star (2025 class); 75-of-115, 721 yds, 4 TD in 8 games in 2026; 3 years of eligibility left; plans to enter portal when it opens Jan. 4. Confirmed by Jones to On3 (Pete Nakos, Hayes Fawcett)",
+   "url": "https://www.on3.com/teams/florida-gators/news/florida-gators-quarterback-tramell-jones-jr-entering-transfer-portal/",
+   "by": "Claude (daily scan)",
+   "ts": 1798846780653,
+   "id": "auto-jones-portal_out-20270101"
+  },
+  {
+   "name": "Kamran James",
+   "type": "portal_out",
+   "pos": "DL",
+   "date": "2027-01-01",
+   "school": "",
+   "detail": "Senior DE; played all 13 games (5 starts) in 2026, 4 sacks; 100 career tackles, 8.5 sacks; graduate transfer with 1 year of eligibility left. Confirmed by his agents to Matt Zenitz (CBS Sports); also On3",
+   "url": "https://www.on3.com/teams/florida-gators/news/florida-defensive-end-kamran-james-entering-the-transfer-portal/",
+   "by": "Claude (daily scan)",
+   "ts": 1798846780654,
+   "id": "auto-james-portal_out-20270101"
+  },
+  {
+   "name": "Jeramiah McCloud",
+   "type": "portal_out",
+   "pos": "DL",
+   "date": "2027-01-01",
+   "school": "",
+   "detail": "Sophomore DL, former 4-star (2025 class); 36 tackles, 4 TFL, 1 sack in 2026; plans to enter portal when it opens Jan. 4. Reported by On3",
+   "url": "https://www.on3.com/teams/florida-gators/news/gators-defensive-lineman-jeramiah-mccloud-to-enter-transfer-portal/",
+   "by": "Claude (daily scan)",
+   "ts": 1798846780655,
+   "id": "auto-mccloud-portal_out-20270101"
   }
  ]
 }
