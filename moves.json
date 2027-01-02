@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T23:40:06Z",
+ "updated": "2027-01-02T03:31:12Z",
  "moves": [
   {
    "name": "Dijon Johnson",
@@ -540,6 +540,18 @@
    "by": "Claude (daily scan)",
    "ts": 1798846780655,
    "id": "auto-mccloud-portal_out-20270101"
+  },
+  {
+   "name": "Javion Toombs",
+   "type": "nfl",
+   "pos": "CB",
+   "date": "2027-01-01",
+   "school": "",
+   "detail": "Redshirt senior CB, #37, from Fort Pierce, FL; special teams (106 snaps in 2026); announced on Instagram he is declaring for the 2027 NFL Draft",
+   "url": "https://www.instagram.com/p/DhoT-xPyjmT/",
+   "by": "Owner (Instagram)",
+   "ts": 1798860700000,
+   "id": "manual-toombs-nfl-20270101"
   }
  ]
 }
